@@ -1,0 +1,11 @@
+city,country,country_code,nuts_region_code,eurostat_gdp_geo_code,wikidata_qid,city_lat,city_lng,bbox_min_lat,bbox_min_lng,bbox_max_lat,bbox_max_lng,inside_airbnb_slug_if_available
+amsterdam,Netherlands,NL,NL32,NL32,Q727,52.3676,4.9041,52.270,4.746,52.443,5.041,amsterdam
+athens,Greece,GR,EL30,EL30,Q1524,37.9838,23.7275,37.933,23.673,38.051,23.816,athens
+barcelona,Spain,ES,ES51,ES51,Q1492,41.3874,2.1686,41.330,2.063,41.483,2.256,barcelona
+berlin,Germany,DE,DE30,DE30,Q64,52.5200,13.4050,52.350,13.086,52.661,13.742,berlin
+budapest,Hungary,HU,HU11,HU11,Q1781,47.4979,19.0402,47.376,18.905,47.619,19.334,budapest
+lisbon,Portugal,PT,PT17,PT1A,Q597,38.7223,-9.1393,38.673,-9.256,38.813,-9.062,lisbon
+london,United Kingdom,GB,UKI,UKI,Q84,51.5074,-0.1278,51.394,-0.282,51.596,0.150,london
+paris,France,FR,FR10,FR10,Q90,48.8566,2.3522,48.800,2.218,48.921,2.469,paris
+rome,Italy,IT,ITI4,ITI4,Q220,41.9028,12.4964,41.798,12.371,41.972,12.613,rome
+vienna,Austria,AT,AT13,AT13,Q1741,48.2082,16.3738,48.106,16.183,48.315,16.577,vienna

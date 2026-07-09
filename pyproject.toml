@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "airbnb-dwh"
+version = "0.1.0"
+requires-python = ">=3.12"
+description = "Airbnb Europe DWH — medallion pipeline"
+dependencies = []   # runtime deps stay in requirements.txt
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

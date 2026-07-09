@@ -1,0 +1,92 @@
+{
+  "name": "Airbnb Europe DWH — Travel Analytics (light)",
+  "dataColors": [
+    "#2A78D6",
+    "#EDA100",
+    "#6B7A8F",
+    "#1BAF7A",
+    "#008300",
+    "#4A3AA7",
+    "#E34948",
+    "#E87BA4",
+    "#EB6834"
+  ],
+  "good": "#0CA30C",
+  "neutral": "#898781",
+  "bad": "#D03B3B",
+  "maximum": "#0D366B",
+  "center": "#F0EFEC",
+  "minimum": "#CDE2FB",
+  "background": "#FFFFFF",
+  "secondaryBackground": "#F4F3F0",
+  "foreground": "#1A1A1A",
+  "tableAccent": "#2A78D6",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#1A1A1A"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#1A1A1A"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#52514E"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#1A1A1A"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#E1E0D9" } },
+            "radius": 8
+          }
+        ],
+        "dropShadow": [ { "show": false } ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": { "solid": { "color": "#1A1A1A" } },
+            "fontSize": 13,
+            "fontFamily": "Segoe UI Semibold",
+            "alignment": "left"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#F9F9F7" } },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": { "solid": { "color": "#F9F9F7" } },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

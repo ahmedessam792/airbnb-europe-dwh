@@ -1,0 +1,77 @@
+# Airbnb Europe DWH — pipeline configuration
+# Secrets never live here; connection auth comes from .env (see .env.example).
+
+project:
+  name: airbnb-europe-dwh
+  snapshot_year: 2021          # the Kaggle data is a static 2021 snapshot — no dates exist
+
+paths:
+  raw: data/raw
+  reference: data/reference/city_reference.csv
+  bronze: data/bronze
+  silver: data/silver
+  gold: data/gold
+  external: data/external
+  logs: logs
+
+ingestion:
+  expected_files: 20
+  expected_total_rows: 51707
+  day_type_map:               # derived from filename suffix — the ONLY source of day_type
+    weekdays: weekday
+    weekends: weekend
+
+silver:
+  # realSum stays untouched: it is the EUR total for 2 guests / 2 nights.
+  derived_prices:
+    price_per_night_eur: "realSum / 2"
+    price_per_guest: "realSum / person_capacity"
+    price_per_guest_per_night: "realSum / (2 * person_capacity)"
+  outliers:                    # flag, never delete
+    global_quantile: 0.99
+    city_iqr_multiplier: 3.0
+  bands:
+    dist_km: [0, 1, 2.5, 5, 10, 999]
+    metro_km: [0, 0.25, 0.5, 1, 2, 999]
+    price_eur: [0, 100, 200, 350, 600, 1000, 999999]
+
+external:
+  osm:
+    overpass_url: https://overpass-api.de/api/interpreter
+    cache_dir: data/external/osm
+    per_city_bbox: true        # ONE query per city×category; NEVER per listing
+    radii_m:
+      restaurants: 500
+      cafes: 500
+      bars: 500
+      transit_stops: 500
+      attractions: 1000
+      museums: 1000
+      parks: 1000
+  eurostat:
+    cache_dir: data/external/eurostat
+    years: [2021, latest]
+  worldbank:
+    cache_dir: data/external/worldbank
+    years: [2021, latest]
+  insideairbnb:
+    cache_dir: data/external/insideairbnb
+    role: validation_only      # city/neighbourhood aggregates — NO row-level join
+  ia_location_context:         # Phase 4G — radius aggregates around each historical row
+    radii_m: [300, 500, 1000]  # tiered fallback: primary 300m; sparse rows widen, tier recorded per row
+    min_neighbors: 5           # fewer current listings than this in radius → try next tier, else NULL
+    role: coordinate_aggregate # like OSM: location context, NEVER a listing match (A-022)
+  airbnb_current_sample:       # Phase 4B — OPTIONAL module, never imported by the pipeline
+    cache_dir: data/external/airbnb_current_sample
+    guests: 2
+    nights: 2
+    check_in_days_ahead: 28    # rolled forward to the next Monday (Mon→Wed stay)
+    max_results_per_city: 150  # v2 target: 100-150 per city via normal pagination
+    min_results_per_city: 20
+    pages_per_city: 6          # follow the visible "Next" button at most this many times
+    role: current_market_sample  # separate sample — NEVER row-joined to Kaggle listings
+
+sqlserver:
+  database: AirbnbEuropeDWH
+  schemas: [bronze, silver, gold]
+  # server + auth in .env (SQLSERVER_CONN)

@@ -1,0 +1,25 @@
+# Core pipeline — Airbnb Europe DWH (Python 3.12)
+pandas>=2.2
+pyarrow>=16.0
+numpy>=1.26
+pyyaml>=6.0
+python-dotenv>=1.0
+requests>=2.31
+
+# Spatial (local joins against cached OSM extracts — no per-row API calls)
+shapely>=2.0
+scikit-learn>=1.4          # BallTree haversine for POI-within-radius features
+
+# External sources (Path A)
+wbgapi>=1.0                # World Bank API
+truststore>=0.9            # Windows native cert store for SSL (fixes Overpass/Eurostat HTTPS)
+
+# SQL Server load
+pyodbc>=5.1
+sqlalchemy>=2.0
+
+# Tests / quality
+pytest>=8.0
+
+# NOTE: selenium is intentionally NOT here.
+# The optional demo module uses requirements-selenium.txt (off the critical path).

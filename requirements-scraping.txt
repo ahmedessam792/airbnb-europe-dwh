@@ -1,0 +1,7 @@
+# OPTIONAL — Phase 4C experimental Playwright collector only.
+# Not required by the main pipeline and not by the accepted Selenium v2
+# collector (which uses requirements-selenium.txt).
+# After install, download the browser once with:  playwright install chromium
+playwright>=1.45
+beautifulsoup4>=4.12
+lxml>=5.0                  # fast HTML parser backend for BeautifulSoup

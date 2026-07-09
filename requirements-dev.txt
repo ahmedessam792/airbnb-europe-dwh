@@ -1,0 +1,8 @@
+# Dev / notebooks dependencies — not required by the production pipeline.
+# Install with: pip install -r requirements-dev.txt
+-r requirements.txt
+matplotlib>=3.8
+seaborn>=0.13
+tabulate>=0.9          # needed by pandas .to_markdown()
+jupyter>=1.0
+ipykernel>=6.0

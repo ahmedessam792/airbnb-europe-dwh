@@ -1,0 +1,5 @@
+# OPTIONAL — only for the isolated academic demo in src/airbnb_dwh/external/selenium_demo/.
+# Not required by the main pipeline. See docs/external_data_registry.md for scope,
+# legal/ethical constraints, and merge-level limitations of this module.
+selenium>=4.20
+webdriver-manager>=4.0

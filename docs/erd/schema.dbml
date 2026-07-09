@@ -1,0 +1,194 @@
+// ============================================================================
+// Airbnb Europe DWH — Gold star schema (Phase 5)
+// DBML source for dbdiagram.io. Paste at https://dbdiagram.io to render → PNG
+// (save as docs/erd/schema.png).
+//
+// TWO fact tables share conformed dimensions (DimCity, DimRoomType) but have
+// NO relationship to each other — historical Kaggle vs current Airbnb sample
+// are never row-matched (A-014). EUR (historical) and EGP (current) are kept
+// strictly separate.
+// ============================================================================
+
+Table gold.DimCity {
+  city_sk int [pk]
+  city varchar [unique, not null]
+  country varchar
+  country_code char(2)
+  nuts_region_code varchar
+  city_lat decimal
+  city_lng decimal
+  eurostat_tourism_nights_2021 bigint [note: 'London NULL (post-Brexit)']
+  eurostat_gdp_per_capita_2021 int
+  wb_gdp_per_capita_usd_2021 decimal
+  wb_tourism_arrivals_2019 bigint [note: '2019 pre-pandemic baseline']
+  wb_cpi_2021 decimal
+  ia_listing_count_current int
+  ia_median_price_current_local decimal [note: 'IA median daily price, LOCAL currency (A-011); Paris NULL (A-013)']
+  ia_price_currency char(3) [note: 'EUR x7 / GBP london / HUF budapest / NULL paris']
+  ia_entire_home_share decimal
+  ia_private_room_share decimal
+  ia_shared_room_share decimal
+  wiki_city_population bigint [note: 'Wikidata, city-proper, fetched today (A-018)']
+  wiki_city_area_km2 decimal
+  wiki_population_density decimal
+  wiki_data_qid varchar
+  wiki_fetch_date date
+}
+
+Table gold.DimRoomType {
+  room_type_sk int [pk]
+  room_type varchar [unique, not null]
+  is_shared bit
+  is_private bit
+  is_known bit [note: '0 for the unknown member']
+}
+
+Table gold.DimHostProfile {
+  host_profile_sk int [pk]
+  is_superhost bit
+  is_multi_listing bit
+  is_business bit
+  profile_label varchar
+}
+
+Table gold.DimDayType {
+  day_type_sk int [pk]
+  day_type varchar [note: 'weekday / weekend — the only time-like dim; no Date dim']
+}
+
+Table gold.DimLocationBand {
+  location_band_sk int [pk]
+  dist_band varchar
+  metro_band varchar
+  combined_label varchar
+}
+
+Table gold.DimDatasetSnapshot {
+  snapshot_sk int [pk]
+  snapshot_year smallint
+  dataset_name varchar
+  source varchar
+  osm_fetch_date date
+  eurostat_data_year smallint
+  wb_gdp_cpi_year smallint
+  wb_arrivals_year smallint
+  ia_scrape_note varchar
+  wikidata_fetch_date date [note: 'Phase 4E (A-018)']
+  notes varchar
+}
+
+Table gold.DimCurrentSampleSnapshot {
+  current_sample_snapshot_sk int [pk]
+  scrape_date date
+  check_in_date date
+  check_out_date date
+  guests tinyint
+  nights tinyint
+  currency char(3) [note: 'EGP']
+  source_name varchar
+  scrape_method varchar
+  collector_name varchar
+  sample_version varchar
+  pages_per_city_limit smallint
+  natural_site_page_ceiling smallint [note: 'Airbnb removed Next after p15']
+  notes varchar
+}
+
+Table gold.FactListing {
+  listing_sk int [pk]
+  city_sk int [ref: > gold.DimCity.city_sk]
+  room_type_sk int [ref: > gold.DimRoomType.room_type_sk]
+  host_profile_sk int [ref: > gold.DimHostProfile.host_profile_sk]
+  day_type_sk int [ref: > gold.DimDayType.day_type_sk]
+  location_band_sk int [ref: > gold.DimLocationBand.location_band_sk]
+  snapshot_sk int [ref: > gold.DimDatasetSnapshot.snapshot_sk]
+  source_file varchar
+  source_row_id int
+  real_sum decimal [note: 'EUR total, 2 guests / 2 nights — unchanged']
+  price_per_night_eur decimal
+  price_per_guest decimal
+  price_per_guest_per_night decimal
+  price_band varchar [note: 'degenerate dimension']
+  person_capacity tinyint
+  bedrooms tinyint
+  cleanliness_rating decimal
+  guest_satisfaction_overall smallint
+  dist_km decimal
+  metro_dist_km decimal
+  lat decimal
+  lng decimal
+  is_price_outlier_global bit
+  is_price_outlier_city bit
+  poi_density_score decimal
+}
+
+Table gold.FactCurrentMarketSample {
+  current_sample_sk int [pk]
+  city_sk int [ref: > gold.DimCity.city_sk]
+  room_type_sk int [ref: > gold.DimRoomType.room_type_sk]
+  current_sample_snapshot_sk int [ref: > gold.DimCurrentSampleSnapshot.current_sample_snapshot_sk]
+  sample_rank smallint
+  page_number smallint [note: 'optional; may be NULL']
+  scrape_date date
+  check_in_date date
+  check_out_date date
+  guests tinyint
+  nights tinyint
+  current_price decimal [note: 'EGP (locale-served) — audit sample']
+  currency char(3)
+  price_per_night decimal
+  source_name varchar
+  source_url_hash char(64) [note: 'dedup key; sha256']
+  listing_title_hash char(64)
+  scrape_method varchar
+  coverage_status varchar
+  notes varchar
+}
+
+// Phase 4G-b: 1:1 context extension of FactListing (listing_sk PK = FK).
+// CURRENT Inside Airbnb aggregates around the 2021 listing's coordinates —
+// location context, never listing attributes or a match (A-022).
+Table gold.ListingLocationContext {
+  listing_sk int [pk, ref: - gold.FactListing.listing_sk]
+  ia_context_listing_count int [not null]
+  ia_context_nearest_listing_m decimal [note: 'transparency metric, not identity evidence']
+  ia_context_radius_m smallint [note: '300/500/1000; NULL = insufficient at every tier']
+  ia_context_coverage_status varchar [not null, note: 'ok_300m / ok_500m / ok_1000m / insufficient_neighbors (172)']
+  ia_context_median_rating_current decimal [note: '0-5']
+  ia_context_median_review_count_current decimal
+  ia_context_superhost_share_current decimal
+  ia_context_entire_home_share_current decimal
+  ia_context_median_price_local_current decimal [note: 'LOCAL currency (A-011); Paris NULL (A-013)']
+  ia_context_price_currency char(3) [note: 'present iff price present']
+  ia_context_price_index_city_current decimal [note: 'unitless; dashboard-safe price signal']
+  ia_context_median_availability_365_current decimal
+  ia_context_median_min_nights_current decimal
+  ia_context_median_amenity_count_current decimal
+  ia_context_neighbourhood varchar [note: 'neighbor-inferred display text']
+}
+
+// Phase 5-EUR: additive EUR current sample — CANONICAL for the comparison.
+// Same structure as FactCurrentMarketSample; currency = EUR; snapshot_sk = 2.
+// Shares DimCity + DimRoomType + DimCurrentSampleSnapshot; no link to FactListing.
+Table gold.FactCurrentMarketSampleEur {
+  current_sample_sk int [pk]
+  city_sk int [ref: > gold.DimCity.city_sk]
+  room_type_sk int [ref: > gold.DimRoomType.room_type_sk]
+  current_sample_snapshot_sk int [ref: > gold.DimCurrentSampleSnapshot.current_sample_snapshot_sk]
+  sample_rank smallint
+  page_number smallint [note: 'optional; may be NULL']
+  scrape_date date
+  check_in_date date
+  check_out_date date
+  guests tinyint
+  nights tinyint
+  current_price decimal [note: 'EUR (Airbnb display currency) — canonical for comparison']
+  currency char(3)
+  price_per_night decimal
+  source_name varchar
+  source_url_hash char(64) [note: 'dedup key; sha256']
+  listing_title_hash char(64)
+  scrape_method varchar
+  coverage_status varchar
+  notes varchar
+}

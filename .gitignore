@@ -1,0 +1,70 @@
+# ── Data policy: Option A ────────────────────────────────────────────
+# data/raw/ (Kaggle CSVs, ~11 MB, CC BY 4.0) and data/reference/ ARE tracked.
+# Pipeline outputs and external caches are NOT tracked — regenerate via src/.
+data/bronze/*
+data/silver/*
+data/gold/*
+data/external/**
+!data/bronze/.gitkeep
+!data/silver/.gitkeep
+!data/gold/.gitkeep
+!data/external/**/
+!data/external/**/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+node_modules/
+.cache/
+*.tmp
+
+# Secrets / local config
+.env
+*.local.yaml
+
+# SQL Server
+*.bak
+*.mdf
+*.ldf
+
+# Power BI — the built report ships; caches never do
+*.pbix
+!powerbi/AirbnbEuropeDWH.pbix
+*.abf
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf
+powerbi/**/DataCache*
+powerbi/design_inspiration/
+
+# Browser automation artifacts (Selenium / Playwright collectors)
+*.crdownload
+chromedriver*
+geckodriver*
+ms-playwright/
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+logs/
+*.log
+build_external_log.txt
+
+# Claude Code — local tooling, not part of the deliverable
+.claude/
+CLAUDE.md
+
+# Internal working notes — kept on disk, not shipped to reviewers
+docs/learning_notes/
+notebooks/data.ipynb
