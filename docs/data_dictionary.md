@@ -12,13 +12,13 @@ date: 2026-07-04
 
 Column-level reference for the `AirbnbEuropeDWH` Gold star schema. Two fact
 tables share conformed dimensions but are never row-joined. ERD:
-[[docs/erd/schema.dbml]].
+[erd/schema.dbml](erd/schema.dbml).
 
 > [!warning] Currency and comparability
 > `FactListing` prices are **EUR** (Kaggle 2021). `FactCurrentMarketSample`
 > prices are **EGP** (locale-served, current). They are not directly comparable
-> without a documented FX conversion. See [[docs/assumptions_and_limitations#A-014]]
-> and [[docs/assumptions_and_limitations#A-015]].
+> without a documented FX conversion. See A-014 and A-015 in
+> [assumptions_and_limitations.md](assumptions_and_limitations.md).
 
 ## The four price definitions (historical, EUR)
 
@@ -130,8 +130,8 @@ DimHostProfile, DimDayType, DimLocationBand, DimDatasetSnapshot. Lineage:
 cardinality is enforced by the schema. Fifteen `ia_context_*` columns of
 **current** Inside Airbnb market aggregates around each historical row's
 coordinates (tiered 300/500/1000 m radius recorded per row) — location
-context, **never** listing attributes or a listing match (A-022,
-[[docs/ia_location_context]]). FactListing's validated 36-column shape is
+context, **never** listing attributes or a listing match (A-022).
+FactListing's validated 36-column shape is
 untouched; quality scripts 50–57 re-run unchanged.
 
 | Column group | Columns | Notes |

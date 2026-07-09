@@ -1,15 +1,11 @@
 # ── Data policy: Option A ────────────────────────────────────────────
 # data/raw/ (Kaggle CSVs, ~11 MB, CC BY 4.0) and data/reference/ ARE tracked.
 # Pipeline outputs and external caches are NOT tracked — regenerate via src/.
+# The pipeline recreates these directories on demand (mkdir parents=True).
 data/bronze/*
 data/silver/*
 data/gold/*
 data/external/**
-!data/bronze/.gitkeep
-!data/silver/.gitkeep
-!data/gold/.gitkeep
-!data/external/**/
-!data/external/**/.gitkeep
 
 # Python
 __pycache__/
@@ -68,3 +64,16 @@ CLAUDE.md
 # Internal working notes — kept on disk, not shipped to reviewers
 docs/learning_notes/
 notebooks/data.ipynb
+
+# Internal build notes — kept on disk, not shipped to reviewers
+docs/gate_reviews/
+docs/airbnb_current_*.md
+docs/ia_location_context.md
+docs/insideairbnb_validation.md
+docs/external_data_registry.md
+powerbi/dashboard_spec.md
+powerbi/dax_measures.md
+powerbi/design_system.md
+powerbi/manual_build_steps.md
+powerbi/model_relationships.md
+powerbi/pbi_toolkit.md

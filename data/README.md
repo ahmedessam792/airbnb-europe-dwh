@@ -54,5 +54,4 @@ Raw listing URLs, room IDs, and titles are **never persisted** — only salted h
 ## Licence
 
 Base data: Gyódi, K. & Nawaro, Ł. (2021), *Airbnb Prices in European Cities*, CC BY 4.0.
-External sources retain their own licences — see
-[docs/external_data_registry.md](../docs/external_data_registry.md).
+External sources retain their own licences.

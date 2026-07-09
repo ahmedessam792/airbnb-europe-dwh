@@ -28,7 +28,7 @@ LOAD is done by the Python module. **Nothing runs automatically.**
 >   never deleted and never modified, but it is **not** the comparison source. In Power BI
 >   it can be **hidden or not loaded** unless a dedicated audit page is wanted; the EGP
 >   views are audit-only.
-> - See [[docs/assumptions_and_limitations#A-017]].
+> - See A-017 in [assumptions_and_limitations.md](assumptions_and_limitations.md).
 
 ---
 
@@ -182,4 +182,4 @@ dashboard pages, including `BQ-09` (directional historical-vs-current) and
 `vw_historical_vs_current_city_price` exposes EUR and EGP in separately named,
 unit-suffixed columns with **no delta/ratio**. A true percentage comparison needs
 a documented FX conversion (future `DimFxRate`) and is intentionally not provided.
-See [[docs/assumptions_and_limitations#A-015]].
+See A-015 in [assumptions_and_limitations.md](assumptions_and_limitations.md).

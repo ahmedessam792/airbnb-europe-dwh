@@ -8,9 +8,8 @@ date: 2026-07-09
 
 # Data Sources
 
-Reviewer-facing summary. The exhaustive registry — endpoints, request headers, licence
-terms, refresh dates, NUTS-2 mappings — lives in
-[external_data_registry.md](external_data_registry.md).
+Reviewer-facing summary of every data source used, with its role, licence, and the
+compliance posture applied to it.
 
 ## 1. Historical base dataset (the spine of the warehouse)
 

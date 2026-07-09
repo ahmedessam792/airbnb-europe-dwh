@@ -133,7 +133,7 @@ The instructor-required Selenium module is `src/airbnb_dwh/external/airbnb_curre
 - It is NOT imported by the production pipeline.
 - Its output is NOT row-joined to the listings.
 - It does NOT bypass login, captcha, or rate limiting, and uses no anti-bot evasion.
-- Scope, sampling design, and compliance policy: see A-014 and [[docs/airbnb_current_price_sample]].
+- Scope, sampling design, and compliance policy: see A-014.
 
 ---
 
@@ -143,7 +143,7 @@ The instructor-required Selenium module is `src/airbnb_dwh/external/airbnb_curre
 
 The public Overpass API (`overpass-api.de`) blocks Python's default `python-requests/x.y.z` User-Agent with HTTP 406 Not Acceptable. This is a server-side policy to deter automated scraping without identification.
 
-**Fix:** all Overpass requests send `User-Agent: airbnb-europe-dwh-portfolio/1.0 (educational data project)`. This is documented in the code and in [[docs/external_data_registry#1-openstreetmap--overpass-api]].
+**Fix:** all Overpass requests send `User-Agent: airbnb-europe-dwh-portfolio/1.0 (educational data project)`. This is documented in the code.
 
 ---
 
@@ -208,7 +208,7 @@ Phase 4B (`src/airbnb_dwh/external/airbnb_current_sample/`) collects a small sam
 
 **Access limitation:** Airbnb's ToS restricts automated access. The collector is headed, single-pass, and uses zero evasion; any captcha/login wall/block stops that city and is recorded as `coverage_status = "blocked_or_unavailable"`. An all-cities-blocked run is a valid, documented outcome.
 
-**Dashboard rule:** every visual using this sample carries the disclaimer — *"Current Airbnb price sample is not matched to historical Kaggle listings. It is used only as a directional current market signal."* See [[docs/airbnb_current_price_sample]].
+**Dashboard rule:** every visual using this sample carries the disclaimer — *"Current Airbnb price sample is not matched to historical Kaggle listings. It is used only as a directional current market signal."*
 
 ---
 
@@ -224,7 +224,7 @@ The Gold model holds two fact tables. `FactListing` prices are **EUR** (Kaggle 2
 
 **Canonical vs fallback.** The **Playwright full sample (2,685 rows)** is the primary current sample loaded to Gold. **Selenium v2 (1,176 rows)** is retained as a documented fallback/cross-check and is **not** loaded to Gold.
 
-**Surrogate keys.** Gold surrogate keys are deterministic INT values assigned by the Python loader (sorted natural key → 1..N), a deliberate refinement of the original IDENTITY plan that guarantees reproducible rebuilds. See [[docs/data_dictionary]] and [[docs/sql_runbook]].
+**Surrogate keys.** Gold surrogate keys are deterministic INT values assigned by the Python loader (sorted natural key → 1..N), a deliberate refinement of the original IDENTITY plan that guarantees reproducible rebuilds. See [data_dictionary.md](data_dictionary.md) and [sql_runbook.md](sql_runbook.md).
 
 ---
 
@@ -336,7 +336,8 @@ context. The measures are legal only under all of these conditions:
   price change or market growth figure.
 
 The EGP sample takes no part in any comparison; it is not loaded into the
-Power BI model at all (see [[docs/data_dictionary]] and `powerbi/README.md`).
+Power BI model at all (see [data_dictionary.md](data_dictionary.md) and
+[powerbi/README.md](../powerbi/README.md)).
 
 **Impact:** SQL remains the conservative contract (no deltas anywhere);
 percentage language exists only where its caveat is physically attached.
@@ -352,7 +353,7 @@ Phase 4F re-parsed the **already-saved** Phase 4D EUR search snapshots
 review count, property type, location display label, bedrooms/beds/baths
 text, Superhost / Guest-favorite badge display — joined 1:1 to the canonical
 EUR sample via the recomputed `source_url_hash` (2,752/2,752 matched, 100%).
-**Zero new Airbnb requests were made.** See [[docs/airbnb_current_listing_features]].
+**Zero new Airbnb requests were made.**
 
 **Scope limits (each one deliberate):**
 
@@ -376,7 +377,7 @@ EUR sample via the recomputed `source_url_hash` (2,752/2,752 matched, 100%).
 - **Not collectable from search cards** (and therefore absent, not faked):
   amenities, availability, host details beyond the Superhost badge,
   addresses. A detail-page pilot was evaluated and deferred (higher request
-  count and block risk; see [[docs/gate_reviews/gate_4f_review]]).
+  count and block risk).
 - **Nothing upstream changed:** `real_sum`, `FactListing` (51,707), the EUR
   and EGP sample parquets, and all Gold tables are untouched; outputs are
   two new gitignored files only.
@@ -398,7 +399,7 @@ row-consistent `ia_context_price_currency` plus a **unitless**
 currency). Tier widening is explicit window enlargement with full per-row
 disclosure — **not imputation**. Coverage: **99.67%** (50,504 rows at 300 m ·
 606 at 500 m · 425 at 1000 m); 172 rows stay honestly NULL
-(`insufficient_neighbors`). See [[docs/ia_location_context]].
+(`insufficient_neighbors`).
 
 **What they mean — and what they must never be read as:**
 
