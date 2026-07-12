@@ -1,0 +1,7 @@
+{
+  "name": "Airbnb Europe DWH Background Builder",
+  "id": "airbnb-europe-dwh-background-builder",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"]
+}

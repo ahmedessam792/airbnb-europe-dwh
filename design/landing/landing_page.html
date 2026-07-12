@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Airbnb Europe Market Intelligence — landing background (1280×720)</title>
+<!--
+  Landing page v2 — "Dusk over Europe"
+  Renders the static Power BI background for Page 0 · Home.
+  Export: Chromium viewport 2560×1440 with html.export {zoom:2} -> PNG
+          docs/img/figma_bg/p0_landing_bg.png
+  Honesty rules: no fake charts, no fake values. The only data drawn is the
+  10 real city locations (equal-size glow dots; coords from
+  data/reference/city_reference.csv). Skyline + arch landmarks are decorative
+  architecture, not data. Coral appears only in the Airbnb lockup.
+  Trademark note: Airbnb® is a trademark of Airbnb, Inc.; independent
+  educational project (disclaimer ships inside the report).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html.export { zoom: 2; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1280px; height: 720px; overflow: hidden; background: #081F3F; }
+
+  .stage {
+    position: relative; width: 1280px; height: 720px; overflow: hidden;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #071B38 0%, #0A2B57 46%, #14406F 78%, #1B4A79 100%);
+  }
+
+  /* ---- atmosphere: warm dusk glows + film grain --------------------------- */
+  .glow { position: absolute; border-radius: 50%; pointer-events: none; }
+  .glow.horizon {
+    left: 280px; top: 430px; width: 1000px; height: 380px;
+    background: radial-gradient(ellipse at center,
+      rgba(240,201,168,0.16) 0%, rgba(232,168,124,0.08) 40%, rgba(232,168,124,0) 70%);
+  }
+  .glow.sun {
+    left: 600px; top: 530px; width: 320px; height: 150px;
+    background: radial-gradient(ellipse at center,
+      rgba(247,224,196,0.20) 0%, rgba(240,201,168,0) 62%);
+  }
+  .glow.corner {
+    left: -180px; top: -220px; width: 640px; height: 560px;
+    background: radial-gradient(ellipse at center,
+      rgba(205,226,251,0.10) 0%, rgba(205,226,251,0) 70%);
+  }
+  .grain {
+    position: absolute; inset: 0; opacity: 0.05; mix-blend-mode: overlay; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---- brand lockup -------------------------------------------------------- */
+  .lockup { position: absolute; left: 64px; top: 40px; display: flex; align-items: center; gap: 14px; }
+  .lockup svg { height: 24px; width: auto; display: block; }
+  .lockup .divider { width: 1px; height: 18px; background: rgba(205,226,251,0.28); }
+  .lockup .suffix {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.22em;
+    color: #8FA3BF; text-transform: uppercase;
+  }
+
+  /* ---- headline ------------------------------------------------------------ */
+  .headline { position: absolute; left: 64px; top: 118px; }
+  .headline .l1 {
+    font-family: 'Fraunces', Georgia, serif; font-optical-sizing: auto;
+    font-size: 64px; font-weight: 420; line-height: 1.06; color: #F7F3EC;
+    letter-spacing: 0.002em;
+  }
+  .headline .l2 {
+    font-family: 'Fraunces', Georgia, serif; font-optical-sizing: auto;
+    font-style: italic; font-size: 64px; font-weight: 440; line-height: 1.1;
+    background: linear-gradient(103deg, #F7F3EC 6%, #F3D9B8 52%, #E8A87C 96%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding-right: 8px; /* italic overshoot */
+  }
+  .support {
+    position: absolute; left: 64px; top: 296px; max-width: 660px; white-space: nowrap;
+    font-size: 15px; font-weight: 400; line-height: 1.5; color: rgba(205,226,251,0.85);
+  }
+
+  /* ---- glass stat chips ----------------------------------------------------- */
+  .chips { position: absolute; left: 64px; top: 356px; display: flex; gap: 10px; }
+  .chip {
+    height: 32px; display: flex; align-items: center; padding: 0 16px;
+    border-radius: 16px; font-size: 11.5px; font-weight: 500; color: #CDE2FB;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.17);
+    backdrop-filter: blur(6px);
+  }
+  .chip b { font-weight: 600; color: #F7F3EC; margin-right: 5px; }
+
+  /* ---- CTA (transparent PBI button lands exactly on this rect) -------------- */
+  .cta {
+    position: absolute; left: 64px; top: 468px; width: 232px; height: 48px;
+    border-radius: 24px; display: flex; align-items: center; justify-content: center;
+    background: rgba(247,243,236,0.94); color: #0A2B57;
+    font-size: 14.5px; font-weight: 600; letter-spacing: 0.01em;
+    box-shadow: 0 0 44px rgba(240,201,168,0.35), 0 6px 22px rgba(4,14,32,0.45);
+  }
+  .cta .arrow { margin-left: 10px; font-weight: 500; }
+  .cta-hint {
+    position: absolute; left: 320px; top: 486px;
+    font-size: 10.5px; color: rgba(143,163,191,0.9);
+  }
+
+  /* ---- city constellation (REAL coordinates, equal size — locations only) ---- */
+  .dot {
+    position: absolute; width: 3px; height: 3px; border-radius: 50%;
+    background: #F7F3EC;
+    box-shadow: 0 0 7px 2px rgba(205,226,251,0.55), 0 0 2px 1px rgba(247,243,236,0.8);
+  }
+
+  /* ---- skyline --------------------------------------------------------------- */
+  .skyline { position: absolute; left: 0; bottom: 0; width: 1280px; height: 260px; }
+
+  /* ---- arch roadmap (the signature element) ----------------------------------- */
+  .arch {
+    position: absolute; top: 508px; width: 132px; height: 152px;
+    border-radius: 66px 66px 10px 10px;
+    border: 1px solid rgba(240,201,168,0.42);
+    box-shadow: 0 0 30px rgba(232,168,124,0.14), inset 0 0 24px rgba(4,14,32,0.35);
+    overflow: hidden; backdrop-filter: blur(3px);
+  }
+  .arch svg { position: absolute; left: 0; bottom: 0; width: 132px; height: 152px; }
+  .arch.a1 { left:  516px; background: linear-gradient(180deg, rgba(31,66,114,0.55) 0%, rgba(13,34,66,0.85) 100%); }
+  .arch.a2 { left:  664px; background: linear-gradient(180deg, rgba(58,66,108,0.55) 0%, rgba(19,31,64,0.85) 100%); }
+  .arch.a3 { left:  812px; background: linear-gradient(180deg, rgba(94,84,102,0.50) 0%, rgba(28,32,60,0.85) 100%); }
+  .arch.a4 { left:  960px; background: linear-gradient(180deg, rgba(163,116,96,0.45) 0%, rgba(41,33,58,0.85) 100%); }
+  .arch.a5 { left: 1108px; background: linear-gradient(180deg, rgba(24,52,96,0.55) 0%, rgba(9,26,54,0.88) 100%); }
+  .arch .sun-disc {
+    position: absolute; left: 38px; top: 28px; width: 28px; height: 28px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(247,224,196,0.55) 0%, rgba(240,201,168,0.0) 70%);
+  }
+  .arch-label {
+    position: absolute; top: 668px; width: 132px; text-align: center;
+    font-size: 9px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #A9BBD6;
+  }
+  .arch-label b { color: rgba(240,201,168,0.85); font-weight: 600; margin-right: 4px; }
+  .arch-label.al1 { left:  516px; } .arch-label.al2 { left:  664px; }
+  .arch-label.al3 { left:  812px; } .arch-label.al4 { left:  960px; }
+  .arch-label.al5 { left: 1108px; }
+
+  /* ---- caveat ------------------------------------------------------------------ */
+  .caveat {
+    position: absolute; left: 64px; top: 691px;
+    font-size: 9.5px; font-weight: 400; color: #8FA3BF; letter-spacing: 0.01em;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- atmosphere -->
+  <div class="glow corner"></div>
+  <div class="glow horizon"></div>
+  <div class="glow sun"></div>
+
+  <!-- city constellation — real lat/lng, equirectangular into (660..1230, 80..330) -->
+  <div class="dot" style="left: 904px; top:  83px;" title="Amsterdam"></div>
+  <div class="dot" style="left:1230px; top: 330px;" title="Athens"></div>
+  <div class="dot" style="left: 856px; top: 271px;" title="Barcelona"></div>
+  <div class="dot" style="left:1051px; top:  80px;" title="Berlin"></div>
+  <div class="dot" style="left:1149px; top: 166px;" title="Budapest"></div>
+  <div class="dot" style="left: 660px; top: 317px;" title="Lisbon"></div>
+  <div class="dot" style="left: 816px; top:  97px;" title="London"></div>
+  <div class="dot" style="left: 859px; top: 143px;" title="Paris"></div>
+  <div class="dot" style="left:1035px; top: 263px;" title="Rome"></div>
+  <div class="dot" style="left:1103px; top: 154px;" title="Vienna"></div>
+
+  <!-- skyline: 3 parallax silhouette layers (decorative architecture, not data) -->
+  <svg class="skyline" viewBox="0 0 1280 260" preserveAspectRatio="none" aria-hidden="true">
+    <!-- back layer — mist -->
+    <path fill="rgba(205,226,251,0.08)" d="M0,120 h50 v-18 h14 v18 h60 l10,-26 10,26 h56 v-30 h8 v-12 h6 v12 h8 v30 h70
+      a26,26 0 0 1 52,0 h60 v-22 h16 v22 h84 l8,-20 8,20 h90 v-34 h10 v-10 h5 v10 h10 v34 h96
+      a20,20 0 0 1 40,0 h80 v-16 h18 v16 h70 l12,-30 12,30 h60 v-24 h12 v24 h100 v140 H0 Z"/>
+    <!-- mid layer — slate -->
+    <path fill="rgba(107,122,143,0.30)" d="M0,168 h44 l8,-16 8,16 h48 v-26 h10 v-14 h6 v14 h10 v26 h66
+      a22,22 0 0 1 44,0 h58 v-20 h14 v20 h64 l10,-24 10,24 h88 v-30 h8 v-16 h5 v16 h9 v30 h92
+      a18,18 0 0 1 36,0 h74 v-14 h16 v14 h96 l9,-22 9,22 h74 v-26 h10 v26 h116 l8,-16 8,16 h94 v-18 h12 v18 h60 v92 H0 Z"/>
+    <!-- front layer — near-black navy: canal gables, blocks, spires -->
+    <path fill="#061831" d="M0,212 h34 v-38 l14,-12 14,12 v38 h30 v-52 l12,-10 12,10 v52 h28 v-30 h20 v30 h34 v-44 l16,-14 16,14 v44 h30
+      v-58 h6 v-20 h5 v20 h6 v58 h48 v-26 h24 v26 h38 v-42 l13,-11 13,11 v42 h32 v-34 h18 v34 h40
+      v-50 l15,-13 15,13 v50 h36 v-28 h22 v28 h44 v-62 h7 v-18 h5 v18 h7 v62 h46 v-36 h20 v36 h40 l14,-20 14,20 h34 v-30 h18 v30 h44
+      v-46 l12,-10 12,10 v46 h38 v-26 h20 v26 h46 l10,-16 10,16 h42 v-40 l14,-12 14,12 v40 h60 v-24 h16 v24 h60 v48 H0 Z"/>
+  </svg>
+
+  <!-- arch roadmap — five windows, one per report page (PBI buttons overlay these) -->
+  <div class="arch a1"><svg viewBox="0 0 132 152" aria-hidden="true">
+    <!-- canal gables -->
+    <path fill="#061831" d="M8,152 v-44 l12,-10 12,10 v44 Z M36,152 v-58 l13,-12 13,12 v58 Z M66,152 v-40 l11,-9 11,9 v40 Z M92,152 v-52 l14,-12 14,12 v52 Z"/>
+    <path fill="rgba(240,201,168,0.5)" d="M18,116 h4 v4 h-4 Z M47,104 h4 v4 h-4 Z M75,122 h4 v4 h-4 Z M104,110 h4 v4 h-4 Z"/>
+  </svg></div>
+  <div class="arch a2"><svg viewBox="0 0 132 152" aria-hidden="true">
+    <!-- lattice tower -->
+    <path fill="#061831" d="M66,18 l4,38 h10 l-6,10 8,50 h14 l4,36 H32 l4,-36 h14 l8,-50 -6,-10 h10 Z"/>
+    <path fill="#061831" d="M30,152 h72 v-8 H30 Z"/>
+  </svg></div>
+  <div class="arch a3"><svg viewBox="0 0 132 152" aria-hidden="true">
+    <!-- clock tower -->
+    <path fill="#061831" d="M52,152 v-96 l14,-22 14,22 v96 Z"/>
+    <circle cx="66" cy="64" r="9" fill="rgba(240,201,168,0.55)"/>
+    <circle cx="66" cy="64" r="9" fill="none" stroke="#061831" stroke-width="2"/>
+    <path stroke="#061831" stroke-width="1.6" d="M66,64 v-6 M66,64 h4"/>
+    <path fill="#061831" d="M20,152 v-30 h18 v30 Z M94,152 v-38 h20 v38 Z"/>
+  </svg></div>
+  <div class="arch a4"><div class="sun-disc"></div><svg viewBox="0 0 132 152" aria-hidden="true">
+    <!-- dome -->
+    <path fill="#061831" d="M26,152 v-38 a40,34 0 0 1 80,0 v38 Z"/>
+    <path fill="#061831" d="M62,66 h8 v14 h-8 Z M64,54 h4 v12 h-4 Z"/>
+    <path fill="#061831" d="M6,152 v-24 h16 v24 Z M110,152 v-28 h16 v28 Z"/>
+  </svg></div>
+  <div class="arch a5"><svg viewBox="0 0 132 152" aria-hidden="true">
+    <!-- twin bridge towers -->
+    <path fill="#061831" d="M28,152 v-64 l10,-16 10,16 v64 Z M84,152 v-64 l10,-16 10,16 v64 Z"/>
+    <path fill="#061831" d="M48,116 h36 v7 H48 Z M48,132 c12,10 24,10 36,0 v10 H48 Z"/>
+  </svg></div>
+
+  <div class="arch-label al1"><b>01</b>Overview</div>
+  <div class="arch-label al2"><b>02</b>Historical</div>
+  <div class="arch-label al3"><b>03</b>Current EUR</div>
+  <div class="arch-label al4"><b>04</b>City Context</div>
+  <div class="arch-label al5"><b>05</b>Comparison</div>
+
+  <!-- brand lockup (recolored to token coral #FF5A5F) -->
+  <div class="lockup">
+    <svg viewBox="0 0 512 161" aria-label="Airbnb"><path fill="#FF5A5F" d="M147.508 113.996c-.72-2.022-1.562-3.978-2.363-5.79a541 541 0 0 0-3.772-8.282l-.1-.215a1853 1853 0 0 0-35.53-72.668l-.529-1.024a473 473 0 0 0-3.926-7.505A48.8 48.8 0 0 0 95.51 9.62a26.9 26.9 0 0 0-9.248-7.098a26.95 26.95 0 0 0-22.776.003a26.9 26.9 0 0 0-9.246 7.1a49 49 0 0 0-5.773 8.89a481 481 0 0 0-3.962 7.574l-.49.95A1855 1855 0 0 0 8.484 99.71l-.162.35a547 547 0 0 0-3.709 8.145c-.8 1.811-1.641 3.766-2.362 5.793a35.5 35.5 0 0 0-1.916 17.308a34.2 34.2 0 0 0 6.924 16.173a34.3 34.3 0 0 0 14.055 10.606a34.9 34.9 0 0 0 13.151 2.544q2.126 0 4.238-.247a43.2 43.2 0 0 0 16.172-5.456c6.523-3.665 12.966-9.036 20.004-16.711c7.038 7.675 13.48 13.046 20.004 16.71a43.2 43.2 0 0 0 16.172 5.457a37 37 0 0 0 4.238.247c4.507.01 8.973-.854 13.15-2.544a34.3 34.3 0 0 0 14.056-10.606a34.2 34.2 0 0 0 6.924-16.173a35.54 35.54 0 0 0-1.915-17.31m-72.629 8.367c-8.713-11.044-14.303-21.3-16.265-29.897a26.4 26.4 0 0 1-.56-9.857a16.1 16.1 0 0 1 2.593-6.739a17.95 17.95 0 0 1 6.302-5.15a18 18 0 0 1 15.862.002a17.95 17.95 0 0 1 6.301 5.15a16.1 16.1 0 0 1 2.593 6.74a26.5 26.5 0 0 1-.562 9.86c-1.964 8.597-7.553 18.85-16.264 29.891m64.368 7.489a23.9 23.9 0 0 1-4.841 11.307a23.97 23.97 0 0 1-9.828 7.416a25.05 25.05 0 0 1-12.336 1.614a32.6 32.6 0 0 1-12.317-4.207c-5.807-3.262-11.685-8.27-18.3-15.617c10.53-12.983 17.106-24.95 19.54-35.61a36.6 36.6 0 0 0 .7-13.7a26.3 26.3 0 0 0-4.274-10.985a28.2 28.2 0 0 0-9.989-8.427a28.26 28.26 0 0 0-25.444 0a28.2 28.2 0 0 0-9.99 8.425a26.3 26.3 0 0 0-4.274 10.981a36.6 36.6 0 0 0 .696 13.696c2.433 10.663 9.009 22.634 19.542 35.621c-6.614 7.346-12.492 12.354-18.299 15.617a32.6 32.6 0 0 1-12.317 4.206a25.05 25.05 0 0 1-12.337-1.614a24 24 0 0 1-9.827-7.415a23.9 23.9 0 0 1-4.84-11.308a25.2 25.2 0 0 1 1.426-12.42c.574-1.616 1.247-3.2 2.08-5.084a543 543 0 0 1 3.639-7.991l.162-.352a1844 1844 0 0 1 35.336-72.266l.492-.955c1.26-2.443 2.562-4.97 3.876-7.411a39.7 39.7 0 0 1 4.539-7.087a16.65 16.65 0 0 1 25.631-.002a39.5 39.5 0 0 1 4.54 7.084c1.301 2.42 2.592 4.924 3.841 7.345l.53 1.027a1842 1842 0 0 1 35.335 72.267l.1.216c1.23 2.663 2.503 5.415 3.701 8.126c.834 1.886 1.508 3.472 2.081 5.082a25.2 25.2 0 0 1 1.426 12.42m69.993-8.781q-6.015 0-11.07-2.411c-3.37-1.608-6.257-3.86-8.824-6.753s-4.492-6.27-5.937-9.969c-1.444-3.859-2.086-8.04-2.086-12.541s.803-8.844 2.247-12.703s3.53-7.235 6.097-10.29c2.567-2.894 5.615-5.306 9.145-6.914s7.22-2.412 11.392-2.412c4.01 0 7.54.804 10.75 2.573c3.209 1.608 5.776 4.02 7.861 7.074l.482-7.878h14.76v60.617h-14.76l-.482-8.843c-2.085 3.215-4.813 5.788-8.343 7.717c-3.209 1.77-7.06 2.734-11.231 2.734m3.852-14.47c2.888 0 5.455-.804 7.862-2.251c2.246-1.608 4.01-3.698 5.455-6.27c1.283-2.573 1.925-5.628 1.925-9.005s-.642-6.432-1.925-9.004c-1.284-2.573-3.21-4.663-5.455-6.27c-2.247-1.609-4.974-2.252-7.862-2.252s-5.455.804-7.862 2.251c-2.246 1.608-4.011 3.698-5.455 6.27c-1.284 2.573-1.926 5.628-1.926 9.005s.642 6.432 1.926 9.004c1.283 2.573 3.209 4.663 5.455 6.27c2.407 1.448 4.974 2.252 7.862 2.252m56.156-64.155c0 1.769-.321 3.377-1.124 4.663a9.3 9.3 0 0 1-3.369 3.216c-1.444.804-3.048 1.125-4.652 1.125s-3.21-.321-4.654-1.125a9.3 9.3 0 0 1-3.369-3.216c-.802-1.447-1.123-2.894-1.123-4.663c0-1.768.32-3.376 1.123-4.663c.802-1.447 1.925-2.411 3.37-3.215c1.443-.804 3.048-1.126 4.653-1.126s3.208.322 4.652 1.126a9.3 9.3 0 0 1 3.37 3.215c.641 1.287 1.123 2.734 1.123 4.663m-17.168 76.857V58.685h16.044v60.617zm58.884-44.7v.162c-.802-.322-1.765-.483-2.568-.643c-.962-.161-1.765-.161-2.727-.161c-4.493 0-7.862 1.286-10.108 4.02c-2.407 2.733-3.53 6.592-3.53 11.576v29.746h-16.044V58.685h14.76l.482 9.165c1.604-3.216 3.53-5.628 6.257-7.396c2.567-1.77 5.615-2.573 9.145-2.573c1.124 0 2.247.16 3.21.321c.48.161.801.161 1.123.322zm6.417 44.7v-85.54h16.045v32.64c2.246-2.893 4.813-5.145 8.022-6.913c3.21-1.608 6.74-2.573 10.75-2.573q6.016 0 11.07 2.412c3.37 1.608 6.258 3.859 8.825 6.753c2.568 2.894 4.493 6.271 5.937 9.97c1.444 3.858 2.085 8.038 2.085 12.54c0 4.503-.802 8.844-2.245 12.703c-1.445 3.859-3.53 7.235-6.098 10.29c-2.567 2.895-5.615 5.306-9.145 6.914s-7.22 2.412-11.391 2.412c-4.012 0-7.541-.804-10.75-2.573c-3.21-1.608-5.777-4.02-7.862-7.074l-.482 7.878zm30.966-12.702c2.889 0 5.456-.804 7.862-2.251c2.246-1.608 4.011-3.698 5.455-6.27c1.284-2.573 1.926-5.628 1.926-9.005s-.642-6.432-1.926-9.004c-1.444-2.573-3.209-4.663-5.455-6.27c-2.246-1.609-4.973-2.252-7.862-2.252c-2.888 0-5.455.804-7.861 2.251c-2.247 1.608-4.012 3.698-5.456 6.27c-1.283 2.573-1.925 5.628-1.925 9.005s.642 6.432 1.925 9.004c1.284 2.573 3.21 4.663 5.456 6.27c2.406 1.448 4.973 2.252 7.861 2.252m37.866 12.702V58.685h14.76l.482 7.879c1.765-2.895 4.171-5.146 7.22-6.914c3.048-1.769 6.578-2.573 10.59-2.573c4.492 0 8.342 1.125 11.551 3.216c3.37 2.09 5.937 5.145 7.702 9.004s2.727 8.521 2.727 13.828v36.338h-16.044V85.215c0-4.18-.963-7.557-2.888-9.97c-1.925-2.41-4.493-3.697-7.862-3.697c-2.407 0-4.493.482-6.418 1.608c-1.765 1.125-3.209 2.572-4.332 4.663c-1.123 1.929-1.604 4.34-1.604 6.753v34.73zm63.054 0v-85.54h16.045v32.64c2.246-2.893 4.813-5.145 8.022-6.913c3.21-1.608 6.74-2.573 10.75-2.573q6.018 0 11.071 2.412c3.37 1.608 6.257 3.859 8.824 6.753c2.57 2.894 4.492 6.271 5.938 9.97c1.446 3.858 2.083 8.038 2.083 12.54c0 4.503-.798 8.844-2.244 12.703c-1.445 3.859-3.529 7.235-6.099 10.29c-2.566 2.895-5.614 5.306-9.144 6.914s-7.22 2.412-11.391 2.412c-4.011 0-7.541-.804-10.75-2.573c-3.21-1.608-5.776-4.02-7.862-7.074l-.481 7.878zm31.127-12.702c2.888 0 5.455-.804 7.862-2.251c2.246-1.608 4.01-3.698 5.455-6.27c1.284-2.573 1.926-5.628 1.926-9.005s-.642-6.432-1.926-9.004c-1.283-2.573-3.209-4.663-5.455-6.27c-2.247-1.609-4.974-2.252-7.862-2.252s-5.455.804-7.862 2.251c-2.246 1.608-4.01 3.698-5.455 6.27c-1.444 2.573-1.926 5.628-1.926 9.005s.643 6.432 1.926 9.004c1.284 2.573 3.21 4.663 5.455 6.27c2.407 1.448 4.814 2.252 7.862 2.252"/></svg>
+    <div class="divider"></div>
+    <div class="suffix">Europe DWH · Case Study</div>
+  </div>
+
+  <!-- headline -->
+  <div class="headline">
+    <div class="l1">Airbnb Europe</div>
+    <div class="l2">Market Intelligence</div>
+  </div>
+  <div class="support">
+    Kaggle 2021 baseline &nbsp;·&nbsp; current EUR sample (2026-07-04) &nbsp;·&nbsp; ten European cities
+  </div>
+
+  <!-- glass stat chips (documented ground-truth constants) -->
+  <div class="chips">
+    <div class="chip"><b>51,707</b> historical listings</div>
+    <div class="chip"><b>2,752</b> current EUR results</div>
+    <div class="chip">City-level directional</div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">Start exploring<span class="arrow">→</span></div>
+  <div class="cta-hint">Right-click city visuals for City Detail&ensp;·&ensp;hover for tooltips</div>
+
+  <!-- caveat -->
+  <div class="caveat">
+    City-level directional only — different listings, different sample sizes, not inflation-adjusted.
+  </div>
+
+  <div class="grain"></div>
+</div>
+</body>
+</html>

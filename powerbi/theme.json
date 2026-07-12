@@ -1,26 +1,26 @@
 {
   "name": "Airbnb Europe DWH — Travel Analytics (light)",
   "dataColors": [
-    "#2A78D6",
-    "#EDA100",
+    "#14406F",
+    "#FF5A5F",
     "#6B7A8F",
-    "#1BAF7A",
-    "#008300",
-    "#4A3AA7",
-    "#E34948",
-    "#E87BA4",
-    "#EB6834"
+    "#0A2B57",
+    "#4A5C73",
+    "#8C99A8",
+    "#898781",
+    "#CDE2FB",
+    "#52514E"
   ],
-  "good": "#0CA30C",
+  "good": "#0A7D0A",
   "neutral": "#898781",
   "bad": "#D03B3B",
-  "maximum": "#0D366B",
+  "maximum": "#0A2B57",
   "center": "#F0EFEC",
   "minimum": "#CDE2FB",
   "background": "#FFFFFF",
   "secondaryBackground": "#F4F3F0",
   "foreground": "#1A1A1A",
-  "tableAccent": "#2A78D6",
+  "tableAccent": "#14406F",
   "textClasses": {
     "title": {
       "fontFace": "Segoe UI Semibold",
@@ -46,24 +46,12 @@
   "visualStyles": {
     "*": {
       "*": {
-        "background": [
-          {
-            "show": true,
-            "color": { "solid": { "color": "#FFFFFF" } },
-            "transparency": 0
-          }
-        ],
-        "border": [
-          {
-            "show": true,
-            "color": { "solid": { "color": "#E1E0D9" } },
-            "radius": 8
-          }
-        ],
+        "background": [ { "show": false } ],
+        "border": [ { "show": false } ],
         "dropShadow": [ { "show": false } ],
         "title": [
           {
-            "show": true,
+            "show": false,
             "fontColor": { "solid": { "color": "#1A1A1A" } },
             "fontSize": 13,
             "fontFamily": "Segoe UI Semibold",

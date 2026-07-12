@@ -39,6 +39,11 @@ powerbi/**/.pbi/cache.abf
 powerbi/**/DataCache*
 powerbi/design_inspiration/
 
+# Design reference/inspiration images — collected for visual direction only,
+# not to be copied or redistributed; the working design source (figma_build.js,
+# tokens.md, landing_page.html) ships, this raw inspiration material does not
+design/references/
+
 # Browser automation artifacts (Selenium / Playwright collectors)
 *.crdownload
 chromedriver*
